@@ -1,0 +1,115 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: betstrike-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Your_Strong_Password_123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "Your_Strong_Password_123!", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: betstrike-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: betstrike-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: betstrike-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    depends_on:
+      - prometheus
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+  betting-api:
+    build:
+      context: .
+      dockerfile: BetStrike.Betting.API/Dockerfile
+    container_name: betstrike-betting-api
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Initial Catalog=Apostas;User Id=sa;Password=Your_Strong_Password_123!;TrustServerCertificate=True;
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__User=guest
+      - RabbitMQ__Password=guest
+      - ResultsApi__BaseUrl=http://results-api:8080
+      - Jwt__Issuer=BetStrike
+      - Jwt__Audience=BetStrike
+      - Jwt__Key=DEV_ONLY_CHANGE_ME_32+CHARS_MINIMUM_KEY
+    depends_on:
+      - sqlserver
+      - rabbitmq
+    restart: on-failure
+
+  results-api:
+    build:
+      context: .
+      dockerfile: BetStrike.Results.API/Dockerfile
+    container_name: betstrike-results-api
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Initial Catalog=Resultados;User Id=sa;Password=Your_Strong_Password_123!;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+    restart: on-failure
+
+  async-worker:
+    build:
+      context: .
+      dockerfile: BetStrike.AsyncWorker/Dockerfile
+    container_name: betstrike-asyncworker
+    environment:
+      - DOTNET_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Initial Catalog=Apostas;User Id=sa;Password=Your_Strong_Password_123!;TrustServerCertificate=True;
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__User=guest
+      - RabbitMQ__Password=guest
+    depends_on:
+      - sqlserver
+      - rabbitmq
+    restart: on-failure
+
+volumes:
+  sqlserver_data:
+  prometheus_data:
+  grafana_data:

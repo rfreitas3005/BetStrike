@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BetStrike</title>
+    <link rel="stylesheet" href="styles.css?v=12345" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <div class="brand">BetStrike</div>
+          <div class="sub">Apostas com login</div>
+        </div>
+        <nav class="nav">
+          <button class="tab" data-route="games">Jogos</button>
+          <button class="tab" data-route="createGame">Criar Jogo</button>
+          <button class="tab" data-route="bets">Minhas apostas</button>
+          <button class="tab" data-route="wallet">Carteira</button>
+          <button class="tab" data-route="history">Histórico</button>
+        </nav>
+        <div class="userBox">
+          <div id="userLabel" class="muted">Não autenticado</div>
+          <div id="walletLabel" class="wallet hidden">Saldo: --</div>
+          <div class="userActions">
+            <button id="goLogin">Login</button>
+            <button id="logout" class="hidden">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="stack">
+        <section id="pageLogin" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Login</h2>
+          </div>
+          <form id="loginForm" class="form two">
+            <div class="row">
+              <label>Username</label>
+              <input id="loginUser" autocomplete="username" required />
+            </div>
+            <div class="row">
+              <label>Password</label>
+              <input id="loginPass" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="primary">Entrar</button>
+            <button type="button" id="goRegister">Criar conta</button>
+            <div id="authMsg" class="msg"></div>
+          </form>
+        </section>
+
+        <section id="pageRegister" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Registo</h2>
+          </div>
+          <form id="registerForm" class="form two">
+            <div class="row">
+              <label>Username</label>
+              <input id="regUser" autocomplete="username" required />
+            </div>
+            <div class="row">
+              <label>Password</label>
+              <input id="regPass" type="password" autocomplete="new-password" required />
+            </div>
+            <button type="submit" class="primary">Criar conta</button>
+            <button type="button" id="goBackLogin">Voltar ao login</button>
+            <div class="hint muted">Password mínima: 6 caracteres</div>
+            <div id="regMsg" class="msg"></div>
+          </form>
+        </section>
+
+        <section id="pageGames" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Jogos</h2>
+            <button id="refreshGames">Atualizar</button>
+          </div>
+          <div class="liveBar">
+            <div id="liveStatus" class="liveBadge">Simulação: à espera</div>
+            <div id="liveCounts" class="liveCounts">Agendado: 0 | Em curso: 0 | Finalizado: 0</div>
+            <div id="liveUpdatedAt" class="muted">Última atualização: --:--:--</div>
+          </div>
+          <div id="simFeed" class="simFeed"></div>
+          <div class="split">
+            <div>
+              <div id="gamesHeader"><h3>Jogos</h3></div>
+              <div id="games" class="cards"></div>
+              <div id="gameEvents" class="eventsList"></div>
+              <div id="gamesEmpty" class="muted hidden">Sem jogos. (Corre o simulador ou cria jogos na Results API.)</div>
+            </div>
+            <div class="side">
+              <div class="panelTitle">
+                <h2>Fazer aposta</h2>
+              </div>
+              <form id="betForm" class="form">
+                <div class="row">
+                  <label>Código do jogo</label>
+                  <input id="codigoJogo" placeholder="ex: FUT-2026-0101" required />
+                </div>
+                <div class="row">
+                  <label>Tipo</label>
+                  <select id="tipoAposta">
+                    <option value="CASA">CASA (1)</option>
+                    <option value="EMPATE">EMPATE (X)</option>
+                    <option value="FORA">FORA (2)</option>
+                  </select>
+                </div>
+                <div class="row">
+                  <label>Valor (€)</label>
+                  <input id="valor" type="number" min="0.01" step="0.01" value="5" required />
+                </div>
+                <button type="submit" class="primary">Confirmar aposta</button>
+                <div id="betMsg" class="msg"></div>
+              </form>
+              <div class="muted hint">Só dá para apostar em jogos não finalizados.</div>
+
+              <div class="divider"></div>
+
+              <div class="panelTitle">
+                <h2>Controlos do jogo (teste)</h2>
+              </div>
+              <form id="gameCtrlForm" class="form">
+                <div class="row">
+                  <label>Código do jogo</label>
+                  <input id="ctrlCodigoJogo" placeholder="ex: FUT-2026-9999" required />
+                </div>
+                <div class="row">
+                  <label>Data do jogo</label>
+                  <input id="ctrlDataJogo" type="date" />
+                </div>
+                <div class="row">
+                  <label>Hora de início</label>
+                  <input id="ctrlHoraInicio" type="time" />
+                </div>
+                <div class="row">
+                  <label>Estado</label>
+                  <select id="ctrlEstado">
+                    <option value="1">Agendado</option>
+                    <option value="2">Em curso</option>
+                    <option value="3">Finalizado</option>
+                    <option value="4">Cancelado</option>
+                    <option value="5">Adiado</option>
+                  </select>
+                </div>
+                <div class="twoCols">
+                  <div class="row">
+                    <label>Golos casa</label>
+                    <input id="ctrlGolosCasa" type="number" min="0" step="1" placeholder="(opcional)" />
+                  </div>
+                  <div class="row">
+                    <label>Golos fora</label>
+                    <input id="ctrlGolosFora" type="number" min="0" step="1" placeholder="(opcional)" />
+                  </div>
+                </div>
+                <div class="btnRow">
+                  <button type="button" id="ctrlStart">Iniciar</button>
+                  <button type="button" id="ctrlFinalize">Finalizar</button>
+                </div>
+                <button type="submit" class="primary">Aplicar</button>
+                <div id="ctrlMsg" class="msg"></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="pageCreateGame" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Criar Jogo</h2>
+          </div>
+          <form id="createGameForm" class="form">
+            <div class="row">
+              <label>Código do jogo</label>
+              <input id="createCodigo" placeholder="ex: FUT-2026-0199" required />
+            </div>
+            <div class="row">
+              <label>Data do jogo</label>
+              <input id="createData" type="date" required />
+            </div>
+            <div class="row">
+              <label>Hora de início</label>
+              <input id="createHora" type="time" required />
+            </div>
+            <div class="row">
+              <label>Equipa casa</label>
+              <input id="createCasa" placeholder="ex: FC Porto" required />
+            </div>
+            <div class="row">
+              <label>Equipa fora</label>
+              <input id="createFora" placeholder="ex: Benfica" required />
+            </div>
+            <div class="row">
+              <label>Tipo competição</label>
+              <input id="createCompeticao" placeholder="ex: Primeira Liga" required />
+            </div>
+            <button type="submit" class="primary">Criar Jogo</button>
+            <div id="createMsg" class="msg"></div>
+          </form>
+        </section>
+
+        <section id="pageBets" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Minhas apostas</h2>
+            <button id="refreshBets">Atualizar</button>
+          </div>
+          <div id="bets" class="table"></div>
+
+          <div class="panelTitle" style="margin-top: 24px;">
+            <h2>Evolução (Stonks 📈)</h2>
+          </div>
+          <div class="chart-container">
+            <canvas id="stonksChart"></canvas>
+          </div>
+        </section>
+
+        <section id="pageWallet" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Gerir Carteira</h2>
+          </div>
+          <div class="split">
+            <div class="side">
+              <div class="panelTitle">
+                <h3>Depositar</h3>
+              </div>
+              <form id="depositForm" class="form">
+                <div class="row">
+                  <label>Quantia a depositar (€)</label>
+                  <input id="depositAmount" type="number" min="0.01" step="0.01" value="10" required />
+                </div>
+                <button type="submit" class="primary">Carregar Dinheiro</button>
+                <div id="depositMsg" class="msg"></div>
+              </form>
+            </div>
+
+            <div class="side">
+              <div class="panelTitle">
+                <h3>Levantar</h3>
+              </div>
+              <form id="withdrawForm" class="form">
+                <div class="row">
+                  <label>Quantia a levantar (€)</label>
+                  <input id="withdrawAmount" type="number" min="0.01" step="0.01" value="10" required />
+                </div>
+                <button type="submit" class="primary" style="background-color: var(--err);">Levantar Dinheiro</button>
+                <div id="withdrawMsg" class="msg"></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="pageHistory" class="panel hidden">
+          <div class="panelTitle">
+            <h2>Histórico de Transações</h2>
+            <button id="refreshHistory">Atualizar</button>
+          </div>
+          <div id="historyTable" class="table"></div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="app.js?v=12345"></script>
+  </body>
+</html>

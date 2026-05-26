@@ -1,0 +1,6 @@
+@BetStrike.Results.API_HostAddress = http://localhost:5283
+
+GET {{BetStrike.Results.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

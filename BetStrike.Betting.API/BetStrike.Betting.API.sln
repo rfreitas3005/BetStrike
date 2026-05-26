@@ -1,0 +1,65 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetStrike.Betting.API", "BetStrike.Betting.API.csproj", "{3E24F229-D4DD-4018-838B-294F8425BBAD}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BetStrike.DataGenerator", "..\BetStrike.DataGenerator\BetStrike.DataGenerator.vcxproj", "{E90FA723-9CB4-492E-9C96-19C697766E3F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetStrike.Results.API", "..\BetStrike.Results.API\BetStrike.Results.API.csproj", "{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Debug|x64.Build.0 = Debug|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Debug|x86.Build.0 = Debug|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Release|x64.ActiveCfg = Release|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Release|x64.Build.0 = Release|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Release|x86.ActiveCfg = Release|Any CPU
+		{3E24F229-D4DD-4018-838B-294F8425BBAD}.Release|x86.Build.0 = Release|Any CPU
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Debug|Any CPU.Build.0 = Debug|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Debug|x64.ActiveCfg = Debug|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Debug|x64.Build.0 = Debug|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Debug|x86.ActiveCfg = Debug|Win32
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Debug|x86.Build.0 = Debug|Win32
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Release|Any CPU.ActiveCfg = Release|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Release|Any CPU.Build.0 = Release|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Release|x64.ActiveCfg = Release|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Release|x64.Build.0 = Release|x64
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Release|x86.ActiveCfg = Release|Win32
+		{E90FA723-9CB4-492E-9C96-19C697766E3F}.Release|x86.Build.0 = Release|Win32
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Debug|x64.Build.0 = Debug|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Debug|x86.Build.0 = Debug|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Release|x64.ActiveCfg = Release|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Release|x64.Build.0 = Release|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Release|x86.ActiveCfg = Release|Any CPU
+		{E85F3AAE-9768-4FAD-834B-DCBC8C56F3D3}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1B7E2841-2055-45BA-84C6-9A7C79468D58}
+	EndGlobalSection
+EndGlobal
